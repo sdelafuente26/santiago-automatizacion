@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santiago de la Fuente · Automatización de pedidos y procesos para pymes</title>
+  <meta name="description" content="Pedidos de WhatsApp que entran solos a tu sistema o planilla. Automatización a medida para distribuidoras, corralones y pymes de Zona Norte GBA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #e5e7eb;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --soft: #f0fdfa;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(250, 250, 249, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand { font-weight: 700; font-size: 15px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--wa); color: #fff; text-decoration: none;
+      font-weight: 600; font-size: 14px; padding: 9px 16px; border-radius: 10px;
+      transition: background 0.15s;
+    }
+    .nav-cta:hover { background: var(--wa-dark); }
+
+    /* Hero */
+    .hero { padding: 64px 0 48px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--soft); color: var(--accent-dark);
+      border: 1px solid #ccfbf1;
+      font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wa); }
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.1; letter-spacing: -0.03em; font-weight: 800;
+      max-width: 760px; margin-bottom: 18px;
+    }
+    .lead {
+      font-size: clamp(16px, 2.2vw, 19px); color: var(--muted);
+      max-width: 660px; margin-bottom: 28px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--wa); color: #fff; text-decoration: none;
+      font-weight: 600; font-size: 15px; padding: 14px 22px; border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.22);
+      transition: transform 0.12s, background 0.15s;
+    }
+    .btn-primary:hover { background: var(--wa-dark); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); color: var(--ink); text-decoration: none;
+      border: 1px solid var(--line); font-weight: 600; font-size: 15px;
+      padding: 13px 20px; border-radius: 12px; transition: border-color 0.15s;
+    }
+    .btn-secondary:hover { border-color: #9ca3af; }
+    .subnote { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+    /* Interactive Demo */
+    .demo-section { padding: 12px 0 56px; }
+    .demo-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 18px; padding: 24px;
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.05);
+    }
+    .demo-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line);
+    }
+    .demo-header h2 { font-size: 17px; font-weight: 700; }
+    .demo-btn {
+      background: var(--accent); color: #fff; border: none; cursor: pointer;
+      font-weight: 600; font-size: 14px; padding: 10px 16px; border-radius: 10px;
+      font-family: inherit; transition: background 0.15s, transform 0.1s;
+    }
+    .demo-btn:hover { background: var(--accent-dark); }
+    .demo-btn:active { transform: scale(0.98); }
+    .demo-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; align-items: stretch; }
+    @media (max-width: 760px) { .demo-grid { grid-template-columns: 1fr; } }
+    .wa-box {
+      background: #efeae2; border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid #e2ddd5;
+    }
+    .wa-top { font-size: 12px; font-weight: 700; color: #075e54; margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .wa-bubble {
+      background: #ffffff; padding: 12px 14px; border-radius: 0 12px 12px 12px;
+      font-size: 14px; color: #1f2937; box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .wa-time { display: block; text-align: right; font-size: 11px; color: #6b7280; margin-top: 6px; }
+    .wa-reply {
+      background: #dcfce7; padding: 10px 12px; border-radius: 12px 0 12px 12px;
+      font-size: 13px; color: #14532d; margin-top: 10px; opacity: 0;
+      transform: translateY(6px); transition: all 0.35s ease;
+    }
+    .wa-reply.visible { opacity: 1; transform: translateY(0); }
+    .sheet-box {
+      background: #f9fafb; border: 1px solid var(--line); border-radius: 14px;
+      padding: 16px; overflow-x: auto;
+    }
+    .sheet-top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; font-size: 12px; font-weight: 700; color: var(--muted);
+    }
+    .pill-ok {
+      background: #dcfce7; color: #166534; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; display: none;
+    }
+    .pill-ok.visible { display: inline-block; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; color: var(--muted); font-weight: 600; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+    td { padding: 9px 6px; border-bottom: 1px solid #f3f4f6; }
+    tr.new-row { background: #ecfdf5; animation: flash 0.6s ease; }
+    @keyframes flash { from { background: #bbf7d0; } to { background: #ecfdf5; } }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Sections */
+    section { padding: 48px 0; border-top: 1px solid var(--line); }
+    .sec-title { font-size: clamp(22px, 3vw, 28px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .sec-sub { color: var(--muted); margin-bottom: 28px; max-width: 650px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    @media (max-width: 760px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .quote { font-style: italic; color: var(--ink); font-weight: 500; }
+
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--soft); color: var(--accent-dark); font-weight: 800; font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    /* Pricing & Guarantee */
+    .pricing-box {
+      background: var(--ink); color: #f9fafb; border-radius: 18px; padding: 32px;
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center;
+    }
+    @media (max-width: 760px) { .pricing-box { grid-template-columns: 1fr; } }
+    .pricing-box p { color: #d1d5db; font-size: 15px; }
+    .price-figure { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 8px 0 4px; }
+    .price-sub { font-size: 14px; color: #9ca3af; }
+    .guarantee {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px; padding: 18px;
+    }
+    .guarantee strong { display: block; margin-bottom: 6px; color: #5eead4; font-size: 14px; }
+    .guarantee p { font-size: 13px; color: #e5e7eb; }
+
+    /* Bio */
+    .bio-list { list-style: none; display: grid; gap: 10px; margin-top: 14px; }
+    .bio-list li { font-size: 14px; color: var(--muted); padding-left: 18px; position: relative; }
+    .bio-list li::before { content: "•"; color: var(--accent); font-weight: 800; position: absolute; left: 0; }
+
+    /* Footer CTA */
+    .cta-final {
+      text-align: center; padding: 56px 24px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 18px; margin-bottom: 48px;
+    }
+    .cta-final h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .cta-final p { color: var(--muted); max-width: 540px; margin: 0 auto 24px; }
+    .cta-final .actions { justify-content: center; }
+    footer { padding: 24px 0 40px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#">Santiago de la Fuente <span>· Automatización</span></a>
+    <a class="nav-cta" href="https://wa.me/5491154195912?text=Hola%20Santiago%2C%20vi%20tu%20p%C3%A1gina%20y%20me%20interesa%20ver%20c%C3%B3mo%20automatizar%20un%20proceso%20en%20mi%20negocio." target="_blank" rel="noopener">
+      WhatsApp 11 5419-5912
+    </a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <div class="badge"><span class="dot"></span> El Talar · Zona Norte GBA (reunión online o presencial)</div>
+    <h1>Pedidos de WhatsApp que entran solos a tu sistema.</h1>
+    <p class="lead">
+      Armo herramientas a medida para distribuidoras, corralones, talleres y pymes que pierden horas pasando pedidos, presupuestos o turnos a mano. <strong>Trabajo sobre el sistema o la planilla que ya usás, sin cambiar todo.</strong>
+    </p>
+    <div class="actions">
+      <a class="btn-primary" href="https://wa.me/5491154195912?text=Hola%20Santiago%2C%20quiero%20coordinar%20una%20charla%20de%2015%20minutos%20para%20ver%20un%20proceso%20de%20mi%20empresa." target="_blank" rel="noopener">
+        Charla gratis de 15 min por WhatsApp
+      </a>
+      <a class="btn-secondary" href="#demo">Ver cómo funciona ↓</a>
+    </div>
+    <p class="subnote">Sin compromiso · Si estás en Tigre, Pacheco, El Talar o Zona Norte, puedo pasar por tu local.</p>
+  </div>
+
+  <!-- Interactive live demo -->
+  <div id="demo" class="demo-section">
+    <div class="demo-card">
+      <div class="demo-header">
+        <div>
+          <h2>Ejemplo real: del mensaje de WhatsApp a tu planilla en 1 segundo</h2>
+        </div>
+        <button class="demo-btn" id="runDemoBtn" type="button">Probar con un pedido real ▶</button>
+      </div>
+      <div class="demo-grid">
+        <div class="wa-box">
+          <div>
+            <div class="wa-top"><span>WhatsApp · Cliente Mayorista</span><span>10:14</span></div>
+            <div class="wa-bubble" id="waMsg">
+              Hola! Para el reparto del martes necesito:<br/>
+              - 4 bidones detergente 5L<br/>
+              - 2 bultos papel higiénico x24<br/>
+              - 3 cajas guantes nitrilo M<br/>
+              ¿Me confirman total?
+              <span class="wa-time">10:14 ✓✓</span>
+            </div>
+            <div class="wa-reply" id="waReply">
+              <strong>Respuesta automática:</strong> ¡Recibido! Pedido #1048 cargado ($118.600, stock OK). Sale en el reparto del martes.
+            </div>
+          </div>
+        </div>
+        <div class="sheet-box">
+          <div class="sheet-top">
+            <span>Tu planilla / sistema de pedidos</span>
+            <span class="pill-ok" id="pillOk">Cargado automáticamente</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Cliente</th>
+                <th>Ítems</th>
+                <th class="num">Total</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="sheetBody">
+              <tr>
+                <td>#1046</td>
+                <td>Almacén Don José</td>
+                <td>6 productos</td>
+                <td class="num">$84.200</td>
+                <td>Listo</td>
+              </tr>
+              <tr>
+                <td>#1047</td>
+                <td>Parrilla La Esquina</td>
+                <td>4 productos</td>
+                <td class="num">$142.500</td>
+                <td>Listo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Problem -->
+  <section>
+    <h2 class="sec-title">Si te suena alguna de estas frases, te puedo ayudar</h2>
+    <p class="sec-sub">Son los tres cuellos de botella que veo todas las semanas en distribuidoras y pymes de Zona Norte.</p>
+    <div class="grid-3">
+      <div class="card">
+        <p class="quote">“Los pedidos llegan por WhatsApp y alguien se pasa la tarde copiándolos a mano en la planilla o el sistema.”</p>
+      </div>
+      <div class="card">
+        <p class="quote">“La lista de precios está en un PDF, en el sistema y en la web, y cada vez que sube algo quedan desfasadas.”</p>
+      </div>
+      <div class="card">
+        <p class="quote">“Si la persona que carga los pedidos o arma los presupuestos falta un día, se traba todo el reparto.”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What I build -->
+  <section>
+    <h2 class="sec-title">Qué armo (sobre lo que ya tenés)</h2>
+    <p class="sec-sub">Sin licencias caras ni meses de migración. Elegimos un proceso concreto y lo resolvemos rápido.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Pedidos de WhatsApp al sistema</h3>
+        <p>Los pedidos que mandan tus clientes por WhatsApp o mail entran solos a tu planilla o ERP, ordenados por zona de reparto.</p>
+      </div>
+      <div class="card">
+        <h3>Precios y stock en un solo lugar</h3>
+        <p>Actualizás un precio una sola vez y automáticamente salen actualizados el PDF mayorista, tu web y las cotizaciones.</p>
+      </div>
+      <div class="card">
+        <h3>Presupuestos y turnos sin carga manual</h3>
+        <p>Cotizaciones rápidas desde tus costos reales, seguimiento de obras/taller y recordatorios automáticos por WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pilot process -->
+  <section>
+    <h2 class="sec-title">Cómo empezamos con un piloto chico</h2>
+    <p class="sec-sub">Antes de gastar un peso, vemos juntos si realmente vale la pena automatizarlo.</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h3>Charla gratis de 15 a 45 min</h3>
+        <p>Me mostrás cómo entra y se carga hoy un pedido o presupuesto. Te digo con honestidad si conviene automatizarlo.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h3>Un proceso concreto por escrito</h3>
+        <p>Elegimos el cuello de botella más caro en tiempo y te paso por escrito el alcance, plazo y precio cerrado.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h3>Lo armamos y probás con pedidos reales</h3>
+        <p>Lo conectamos con tus planillas o sistema actual, lo probás en el día a día y ajustamos los detalles con tu equipo.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">4</div>
+        <h3>Soporte opcional o próximo proceso</h3>
+        <p>Si te sirve, seguimos con mantenimiento mensual o automatizamos el siguiente proceso. Sin ataduras.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section>
+    <div class="pricing-box">
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#5eead4;text-transform:uppercase;letter-spacing:.06em">Inversión clara desde el día uno</div>
+        <div class="price-figure">Desde USD 1.500</div>
+        <div class="price-sub">Puesta en marcha a medida · Mantenimiento opcional desde USD 150/mes</div>
+        <p style="margin-top:14px">El precio final depende del proceso elegido y siempre queda por escrito antes de arrancar.</p>
+      </div>
+      <div class="guarantee">
+        <strong>El código y los datos son 100% tuyos</strong>
+        <p>Todo lo que armo queda a nombre de tu empresa: el código, las bases de datos y los accesos. Si un día dejamos de trabajar juntos, te lo llevás completo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who am I -->
+  <section>
+    <div class="card">
+      <h2 class="sec-title">Quién soy</h2>
+      <p style="color:var(--muted);max-width:740px">
+        Soy <strong>Santiago de la Fuente</strong>, desarrollador de software (Rails, React y Python) y vecino de <strong>El Talar, Zona Norte</strong>.
+      </p>
+      <ul class="bio-list">
+        <li>Armé herramientas internas de automatización y tableros con Power Apps y Power BI para <strong>CEVA Logistics</strong>.</li>
+        <li>Desarrollé sistemas y plantillas automatizadas de certificados para <strong>Simela</strong> (medicina laboral).</li>
+        <li>Trabajo directo con dueños y encargados de pymes, sin intermediarios ni agencias.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <div class="cta-final">
+    <h2>¿Vemos en 15 minutos qué te está comiendo más horas?</h2>
+    <p>Escribime por WhatsApp o por mail y coordinamos una llamada corta o paso por tu local en Zona Norte.</p>
+    <div class="actions">
+      <a class="btn-primary" href="https://wa.me/5491154195912?text=Hola%20Santiago%2C%20vi%20tu%20hoja%20de%20oferta%20y%20me%20gustar%C3%ADa%20charlar%2015%20minutos." target="_blank" rel="noopener">
+        Escribir por WhatsApp (11 5419-5912)
+      </a>
+      <a class="btn-secondary" href="mailto:santiagodelafuente2013@gmail.com?subject=Consulta%20por%20automatizaci%C3%B3n">
+        santiagodelafuente2013@gmail.com
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    Santiago de la Fuente · El Talar, Zona Norte GBA ·
+    <a href="https://wa.me/5491154195912" target="_blank" rel="noopener">WhatsApp</a> ·
+    <a href="mailto:santiagodelafuente2013@gmail.com">Email</a> ·
+    <a href="https://linkedin.com/in/sdelafuente2013" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  const btn = document.getElementById('runDemoBtn');
+  const tbody = document.getElementById('sheetBody');
+  const reply = document.getElementById('waReply');
+  const pill = document.getElementById('pillOk');
+  let added = false;
+
+  btn.addEventListener('click', () => {
+    if (added) {
+      const row = document.getElementById('demoRow');
+      if (row) row.remove();
+      reply.classList.remove('visible');
+      pill.classList.remove('visible');
+      btn.textContent = 'Probar con un pedido real ▶';
+      added = false;
+      return;
+    }
+    btn.textContent = 'Procesando...';
+    btn.disabled = true;
+    setTimeout(() => {
+      const tr = document.createElement('tr');
+      tr.id = 'demoRow';
+      tr.className = 'new-row';
+      tr.innerHTML = '<td><strong>#1048</strong></td><td><strong>Cliente Mayorista</strong></td><td>4 det. 5L, 2 pap. x24, 3 guantes M</td><td class="num"><strong>$118.600</strong></td><td><strong>Nuevo (WA)</strong></td>';
+      tbody.appendChild(tr);
+      reply.classList.add('visible');
+      pill.classList.add('visible');
+      btn.textContent = 'Reiniciar demo ↺';
+      btn.disabled = false;
+      added = true;
+    }, 450);
+  });
+</script>
+</body>
+</html>
