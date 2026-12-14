@@ -621,7 +621,7 @@
     </div>
 
     <div class="editorial-banner">
-      <img src="assets/pyme-workflow.jpg" alt="Depósito y logística moderna de pyme trabajando con órdenes digitales sincronizadas" width="1200" height="675" loading="lazy" />
+      <img src="assets/pyme-workflow.jpg" alt="Depósito y logística moderna de pyme trabajando con órdenes digitales sincronizadas" width="1200" height="675" />
       <div>
         <span class="eyebrow">Hecho para pymes reales</span>
         <h3>Pensado para cómo trabaja tu depósito o mostrador hoy</h3>
@@ -874,6 +874,23 @@
     });
   }
 
+  function renderReady(key) {
+    currentKey = key;
+    const c = CASES[key];
+    waSender.textContent = c.sender;
+    waMsg.innerHTML = c.msg;
+    waReply.innerHTML = c.reply;
+    waMsg.classList.add('visible');
+    waReply.classList.remove('visible');
+    sheetTitle.textContent = c.sheetTitle;
+    pillOk.textContent = c.pill;
+    pillOk.classList.remove('visible');
+    sheetHead.innerHTML = c.head;
+    sheetBody.innerHTML = c.rows.join('');
+    waStatus.textContent = 'en línea';
+    setStep(1);
+  }
+
   function playAnimation(key) {
     clearTimers();
     currentKey = key;
@@ -895,7 +912,7 @@
       waMsg.classList.add('visible');
       waStatus.textContent = 'analizando ítems y stock...';
       setStep(2);
-    }, 500));
+    }, 400));
 
     timers.push(setTimeout(() => {
       const tr = document.createElement('tr');
@@ -905,36 +922,42 @@
       pillOk.classList.add('visible');
       waStatus.textContent = 'escribiendo respuesta...';
       setStep(3);
-    }, 1500));
+    }, 1250));
 
     timers.push(setTimeout(() => {
       waReply.classList.add('visible');
       waStatus.textContent = 'en línea';
       setStep(4);
-    }, 2400));
+    }, 2050));
   }
+
+  let autoPlayed = false;
 
   document.querySelectorAll('.demo-tab').forEach(tab => {
     tab.addEventListener('click', () => {
+      autoPlayed = true;
       document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
       playAnimation(tab.dataset.case);
     });
   });
 
-  btn.addEventListener('click', () => playAnimation(currentKey));
+  btn.addEventListener('click', () => {
+    autoPlayed = true;
+    playAnimation(currentKey);
+  });
 
-  // Auto-play demo when scrolled into view
-  let autoPlayed = false;
+  // Render ready state initially (no timers until visible)
+  renderReady('distribuidora');
+
+  // Auto-play demo once when scrolled into view
   const demoObserver = new IntersectionObserver((entries) => {
     if (entries[0].isIntersecting && !autoPlayed) {
       autoPlayed = true;
-      playAnimation('distribuidora');
+      playAnimation(currentKey);
     }
-  }, { threshold: 0.25 });
+  }, { threshold: 0.2 });
   demoObserver.observe(document.getElementById('demo'));
-  // Initial static render so it's never blank before scroll
-  playAnimation('distribuidora');
 
   // Contact form handler -> Apps Script v5 (emails contacto@santiagodelafuente.com.ar)
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwkwTiF5ZCo5Lt7scEjKz2FcvJMEQrE753l5AlOFxdMfgSFKubb9KnnSB1ugYRvU7M/exec';
