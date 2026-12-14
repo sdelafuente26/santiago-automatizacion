@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Santiago de la Fuente · Automatización de pedidos y procesos para pymes</title>
-  <meta name="description" content="Pedidos de WhatsApp que entran solos a tu sistema o planilla. Automatización a medida para distribuidoras, corralones y pymes de Zona Norte GBA." />
+  <meta name="description" content="Pedidos, presupuestos y turnos de WhatsApp que entran solos a tu sistema o planilla. Automatización a medida para distribuidoras, corralones, talleres y pymes de Zona Norte GBA." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -36,7 +36,7 @@
     /* Nav */
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(250, 250, 249, 0.9);
+      background: rgba(250, 250, 249, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
@@ -55,7 +55,7 @@
     .nav-cta:hover { background: var(--wa-dark); }
 
     /* Hero */
-    .hero { padding: 64px 0 48px; }
+    .hero { padding: 60px 0 44px; }
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
       background: var(--soft); color: var(--accent-dark);
@@ -67,11 +67,11 @@
     h1 {
       font-size: clamp(32px, 5vw, 48px);
       line-height: 1.1; letter-spacing: -0.03em; font-weight: 800;
-      max-width: 760px; margin-bottom: 18px;
+      max-width: 780px; margin-bottom: 18px;
     }
     .lead {
       font-size: clamp(16px, 2.2vw, 19px); color: var(--muted);
-      max-width: 660px; margin-bottom: 28px;
+      max-width: 670px; margin-bottom: 28px;
     }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     .btn-primary {
@@ -98,9 +98,22 @@
       border-radius: 18px; padding: 24px;
       box-shadow: 0 12px 32px rgba(17, 24, 39, 0.05);
     }
+    .demo-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+    }
+    .demo-tab {
+      border: 1px solid var(--line); background: #f9fafb; color: var(--muted);
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      padding: 8px 14px; border-radius: 999px; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .demo-tab:hover { border-color: #9ca3af; color: var(--ink); }
+    .demo-tab.active {
+      background: var(--ink); color: #fff; border-color: var(--ink);
+    }
     .demo-header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line);
+      gap: 12px; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line);
     }
     .demo-header h2 { font-size: 17px; font-weight: 700; }
     .demo-btn {
@@ -171,14 +184,14 @@
       margin-bottom: 10px;
     }
 
-    /* Pricing & Guarantee */
+    /* Ownership box */
     .pricing-box {
       background: var(--ink); color: #f9fafb; border-radius: 18px; padding: 32px;
       display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center;
     }
     @media (max-width: 760px) { .pricing-box { grid-template-columns: 1fr; } }
     .pricing-box p { color: #d1d5db; font-size: 15px; }
-    .price-figure { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 8px 0 4px; }
+    .price-figure { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 8px 0 4px; }
     .price-sub { font-size: 14px; color: #9ca3af; }
     .guarantee {
       background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
@@ -192,14 +205,38 @@
     .bio-list li { font-size: 14px; color: var(--muted); padding-left: 18px; position: relative; }
     .bio-list li::before { content: "•"; color: var(--accent); font-weight: 800; position: absolute; left: 0; }
 
-    /* Footer CTA */
-    .cta-final {
-      text-align: center; padding: 56px 24px; background: var(--surface);
-      border: 1px solid var(--line); border-radius: 18px; margin-bottom: 48px;
+    /* Contact Form + CTA */
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 18px; padding: 32px; margin-bottom: 48px;
     }
-    .cta-final h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; margin-bottom: 10px; letter-spacing: -0.02em; }
-    .cta-final p { color: var(--muted); max-width: 540px; margin: 0 auto 24px; }
-    .cta-final .actions { justify-content: center; }
+    @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; padding: 24px; } }
+    .contact-grid h2 { font-size: clamp(22px, 3vw, 28px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .contact-grid .muted { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+    .form-group input, .form-group textarea {
+      width: 100%; font-family: inherit; font-size: 14px; color: var(--ink);
+      background: #f9fafb; border: 1px solid var(--line); border-radius: 10px;
+      padding: 11px 13px; outline: none; transition: border-color 0.15s, background 0.15s;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--accent); background: #fff;
+    }
+    .form-group textarea { resize: vertical; min-height: 86px; }
+    .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+    .btn-submit {
+      width: 100%; background: var(--ink); color: #fff; border: none; cursor: pointer;
+      font-family: inherit; font-size: 15px; font-weight: 600;
+      padding: 13px 20px; border-radius: 12px; transition: background 0.15s;
+    }
+    .btn-submit:hover { background: #1f2937; }
+    .btn-submit:disabled { opacity: 0.6; cursor: wait; }
+    .form-status { margin-top: 12px; font-size: 13px; font-weight: 600; min-height: 20px; }
+    .form-status.ok { color: var(--wa-dark); }
+    .form-status.err { color: #b91c1c; }
+
     footer { padding: 24px 0 40px; text-align: center; font-size: 13px; color: var(--muted); }
     footer a { color: var(--muted); text-decoration: none; }
     footer a:hover { color: var(--ink); }
@@ -219,76 +256,49 @@
 <main class="container">
   <div class="hero">
     <div class="badge"><span class="dot"></span> El Talar · Zona Norte GBA (reunión online o presencial)</div>
-    <h1>Pedidos de WhatsApp que entran solos a tu sistema.</h1>
+    <h1>Pedidos, presupuestos y turnos de WhatsApp que entran solos a tu sistema.</h1>
     <p class="lead">
-      Armo herramientas a medida para distribuidoras, corralones, talleres y pymes que pierden horas pasando pedidos, presupuestos o turnos a mano. <strong>Trabajo sobre el sistema o la planilla que ya usás, sin cambiar todo.</strong>
+      Armo herramientas a medida para distribuidoras, corralones, talleres, clínicas y pymes que pierden horas cargando datos a mano. <strong>Trabajo sobre el sistema o la planilla que ya usás, sin cambiar todo.</strong>
     </p>
     <div class="actions">
       <a class="btn-primary" href="https://wa.me/5491154195912?text=Hola%20Santiago%2C%20quiero%20coordinar%20una%20charla%20de%2015%20minutos%20para%20ver%20un%20proceso%20de%20mi%20empresa." target="_blank" rel="noopener">
         Charla gratis de 15 min por WhatsApp
       </a>
-      <a class="btn-secondary" href="#demo">Ver cómo funciona ↓</a>
+      <a class="btn-secondary" href="#demo">Probar demo en vivo ↓</a>
     </div>
-    <p class="subnote">Sin compromiso · Si estás en Tigre, Pacheco, El Talar o Zona Norte, puedo pasar por tu local.</p>
+    <p class="subnote">Sin compromiso · Si estás en Tigre, Pacheco, El Talar o Zona Norte, puedo pasar 10 min por tu local.</p>
   </div>
 
-  <!-- Interactive live demo -->
+  <!-- Interactive 3-industry Demo -->
   <div id="demo" class="demo-section">
     <div class="demo-card">
+      <div class="demo-tabs" role="tablist">
+        <button class="demo-tab active" type="button" data-case="distribuidora">Distribuidora / Mayorista</button>
+        <button class="demo-tab" type="button" data-case="taller">Corralón / Taller / Aberturas</button>
+        <button class="demo-tab" type="button" data-case="clinica">Veterinaria / Clínica</button>
+      </div>
       <div class="demo-header">
         <div>
-          <h2>Ejemplo real: del mensaje de WhatsApp a tu planilla en 1 segundo</h2>
+          <h2 id="demoTitle">Ejemplo real: del mensaje de WhatsApp a tu planilla en 1 segundo</h2>
         </div>
-        <button class="demo-btn" id="runDemoBtn" type="button">Probar con un pedido real ▶</button>
+        <button class="demo-btn" id="runDemoBtn" type="button">Probar automatización ▶</button>
       </div>
       <div class="demo-grid">
         <div class="wa-box">
           <div>
-            <div class="wa-top"><span>WhatsApp · Cliente Mayorista</span><span>10:14</span></div>
-            <div class="wa-bubble" id="waMsg">
-              Hola! Para el reparto del martes necesito:<br/>
-              - 4 bidones detergente 5L<br/>
-              - 2 bultos papel higiénico x24<br/>
-              - 3 cajas guantes nitrilo M<br/>
-              ¿Me confirman total?
-              <span class="wa-time">10:14 ✓✓</span>
-            </div>
-            <div class="wa-reply" id="waReply">
-              <strong>Respuesta automática:</strong> ¡Recibido! Pedido #1048 cargado ($118.600, stock OK). Sale en el reparto del martes.
-            </div>
+            <div class="wa-top"><span id="waSender">WhatsApp · Cliente Mayorista</span><span>10:14</span></div>
+            <div class="wa-bubble" id="waMsg"></div>
+            <div class="wa-reply" id="waReply"></div>
           </div>
         </div>
         <div class="sheet-box">
           <div class="sheet-top">
-            <span>Tu planilla / sistema de pedidos</span>
+            <span id="sheetTitle">Tu planilla / sistema de pedidos</span>
             <span class="pill-ok" id="pillOk">Cargado automáticamente</span>
           </div>
           <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Cliente</th>
-                <th>Ítems</th>
-                <th class="num">Total</th>
-                <th>Estado</th>
-              </tr>
-            </thead>
-            <tbody id="sheetBody">
-              <tr>
-                <td>#1046</td>
-                <td>Almacén Don José</td>
-                <td>6 productos</td>
-                <td class="num">$84.200</td>
-                <td>Listo</td>
-              </tr>
-              <tr>
-                <td>#1047</td>
-                <td>Parrilla La Esquina</td>
-                <td>4 productos</td>
-                <td class="num">$142.500</td>
-                <td>Listo</td>
-              </tr>
-            </tbody>
+            <thead id="sheetHead"></thead>
+            <tbody id="sheetBody"></tbody>
           </table>
         </div>
       </div>
@@ -298,16 +308,16 @@
   <!-- Problem -->
   <section>
     <h2 class="sec-title">Si te suena alguna de estas frases, te puedo ayudar</h2>
-    <p class="sec-sub">Son los tres cuellos de botella que veo todas las semanas en distribuidoras y pymes de Zona Norte.</p>
+    <p class="sec-sub">Son los tres cuellos de botella que veo todas las semanas en distribuidoras, talleres y pymes de Zona Norte.</p>
     <div class="grid-3">
       <div class="card">
-        <p class="quote">“Los pedidos llegan por WhatsApp y alguien se pasa la tarde copiándolos a mano en la planilla o el sistema.”</p>
+        <p class="quote">“Los pedidos o consultas llegan por WhatsApp y alguien se pasa la tarde copiándolos a mano en la planilla o el sistema.”</p>
       </div>
       <div class="card">
         <p class="quote">“La lista de precios está en un PDF, en el sistema y en la web, y cada vez que sube algo quedan desfasadas.”</p>
       </div>
       <div class="card">
-        <p class="quote">“Si la persona que carga los pedidos o arma los presupuestos falta un día, se traba todo el reparto.”</p>
+        <p class="quote">“Si la persona que carga los pedidos, presupuestos o turnos falta un día, se traba todo el trabajo.”</p>
       </div>
     </div>
   </section>
@@ -339,8 +349,8 @@
     <div class="grid-2">
       <div class="card">
         <div class="step-num">1</div>
-        <h3>Charla gratis de 15 a 45 min</h3>
-        <p>Me mostrás cómo entra y se carga hoy un pedido o presupuesto. Te digo con honestidad si conviene automatizarlo.</p>
+        <h3>Charla gratis de 15 minutos</h3>
+        <p>Me mostrás cómo entra y se carga hoy un pedido, presupuesto o turno. Te digo con honestidad si conviene automatizarlo.</p>
       </div>
       <div class="card">
         <div class="step-num">2</div>
@@ -349,13 +359,13 @@
       </div>
       <div class="card">
         <div class="step-num">3</div>
-        <h3>Lo armamos y probás con pedidos reales</h3>
+        <h3>Lo armamos y probás con casos reales</h3>
         <p>Lo conectamos con tus planillas o sistema actual, lo probás en el día a día y ajustamos los detalles con tu equipo.</p>
       </div>
       <div class="card">
         <div class="step-num">4</div>
         <h3>Soporte opcional o próximo proceso</h3>
-        <p>Si te sirve, seguimos con mantenimiento mensual o automatizamos el siguiente proceso. Sin ataduras.</p>
+        <p>Si te sirve, seguimos con soporte mensual o automatizamos el siguiente proceso. Sin ataduras.</p>
       </div>
     </div>
   </section>
@@ -392,18 +402,37 @@
     </div>
   </section>
 
-  <!-- Final CTA -->
-  <div class="cta-final">
-    <h2>¿Vemos en 15 minutos qué te está comiendo más horas?</h2>
-    <p>Escribime por WhatsApp o por mail y coordinamos una llamada corta o paso por tu local en Zona Norte.</p>
-    <div class="actions">
-      <a class="btn-primary" href="https://wa.me/5491154195912?text=Hola%20Santiago%2C%20vi%20tu%20hoja%20de%20oferta%20y%20me%20gustar%C3%ADa%20charlar%2015%20minutos." target="_blank" rel="noopener">
-        Escribir por WhatsApp (11 5419-5912)
-      </a>
-      <a class="btn-secondary" href="mailto:contacto@santiagodelafuente.com.ar?subject=Consulta%20por%20automatizaci%C3%B3n">
-        contacto@santiagodelafuente.com.ar
-      </a>
+  <!-- Contact Form + Direct WhatsApp -->
+  <div id="contacto" class="contact-grid">
+    <div>
+      <h2>¿Vemos en 15 minutos qué te está comiendo más horas?</h2>
+      <p class="muted">Dejame tu consulta acá o escribime directo por WhatsApp. Te respondo en el día y coordinamos una llamada corta o paso por tu local en Zona Norte.</p>
+      <div class="actions" style="margin-bottom:14px">
+        <a class="btn-primary" href="https://wa.me/5491154195912?text=Hola%20Santiago%2C%20vi%20tu%20web%20y%20me%20gustar%C3%ADa%20charlar%2015%20minutos." target="_blank" rel="noopener">
+          Escribir por WhatsApp (11 5419-5912)
+        </a>
+      </div>
+      <p style="font-size:13px;color:var(--muted)">
+        O escribime directo a <a href="mailto:contacto@santiagodelafuente.com.ar" style="color:var(--accent-dark);font-weight:600;text-decoration:none">contacto@santiagodelafuente.com.ar</a>
+      </p>
     </div>
+    <form id="contactForm">
+      <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" />
+      <div class="form-group">
+        <label for="fName">Nombre y empresa</label>
+        <input id="fName" name="name" type="text" placeholder="Ej: Martín · Distribuidora Norte" required />
+      </div>
+      <div class="form-group">
+        <label for="fContact">Tu WhatsApp o email</label>
+        <input id="fContact" name="contact" type="text" placeholder="Ej: 11 5555-1234 o ventas@tuempresa.com.ar" required />
+      </div>
+      <div class="form-group">
+        <label for="fMessage">¿Qué proceso hacés hoy a mano?</label>
+        <textarea id="fMessage" name="message" placeholder="Ej: Recibimos pedidos por WhatsApp y los cargamos a mano en Excel..." required></textarea>
+      </div>
+      <button type="submit" class="btn-submit" id="submitBtn">Enviar consulta</button>
+      <div class="form-status" id="formStatus" aria-live="polite"></div>
+    </form>
   </div>
 </main>
 
@@ -411,43 +440,165 @@
   <div class="container">
     Santiago de la Fuente · El Talar, Zona Norte GBA ·
     <a href="https://wa.me/5491154195912" target="_blank" rel="noopener">WhatsApp</a> ·
-    <a href="mailto:contacto@santiagodelafuente.com.ar">Email</a> ·
+    <a href="mailto:contacto@santiagodelafuente.com.ar">contacto@santiagodelafuente.com.ar</a> ·
     <a href="https://linkedin.com/in/sdelafuente2013" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </footer>
 
 <script>
-  const btn = document.getElementById('runDemoBtn');
-  const tbody = document.getElementById('sheetBody');
-  const reply = document.getElementById('waReply');
-  const pill = document.getElementById('pillOk');
+  const CASES = {
+    distribuidora: {
+      title: 'Ejemplo real: pedido de WhatsApp directo a tu planilla de reparto',
+      sender: 'WhatsApp · Cliente Mayorista',
+      msg: 'Hola! Para el reparto del martes necesito:<br/>- 4 bidones detergente 5L<br/>- 2 bultos papel higiénico x24<br/>- 3 cajas guantes nitrilo M<br/>¿Me confirman total?<span class="wa-time">10:14 ✓✓</span>',
+      reply: '<strong>Respuesta automática:</strong> ¡Recibido! Pedido #1048 cargado ($118.600, stock OK). Sale en el reparto del martes.',
+      sheetTitle: 'Tu planilla / sistema de pedidos',
+      pill: 'Pedido cargado solo',
+      head: '<tr><th>#</th><th>Cliente</th><th>Ítems</th><th class="num">Total</th><th>Estado</th></tr>',
+      rows: [
+        '<tr><td>#1046</td><td>Almacén Don José</td><td>6 productos</td><td class="num">$84.200</td><td>Listo</td></tr>',
+        '<tr><td>#1047</td><td>Parrilla La Esquina</td><td>4 productos</td><td class="num">$142.500</td><td>Listo</td></tr>'
+      ],
+      newRow: '<td><strong>#1048</strong></td><td><strong>Cliente Mayorista</strong></td><td>4 det. 5L, 2 pap. x24, 3 guantes M</td><td class="num"><strong>$118.600</strong></td><td><strong>Nuevo (WA)</strong></td>'
+    },
+    taller: {
+      title: 'Ejemplo real: pedido de presupuesto a medida armado en segundos',
+      sender: 'WhatsApp · Constructora / Obra',
+      msg: 'Buen día! Necesito presupuesto para obra en Nordelta:<br/>- 30 bolsas cemento Avellaneda<br/>- 2 m³ arena fina<br/>- 12 hierros del 8<br/>¿Tienen entrega el jueves?<span class="wa-time">10:14 ✓✓</span>',
+      reply: '<strong>Respuesta automática:</strong> Presupuesto #P-412 generado ($516.400 c/ envío a Nordelta). Te adjunto el PDF y reservamos cupo para el jueves.',
+      sheetTitle: 'Tu tablero de presupuestos y entregas',
+      pill: 'Presupuesto + PDF creados',
+      head: '<tr><th>#</th><th>Obra / Cliente</th><th>Detalle</th><th class="num">Cotizado</th><th>Estado</th></tr>',
+      rows: [
+        '<tr><td>P-410</td><td>Arq. Gómez (Pilar)</td><td>Aberturas Módena x4</td><td class="num">$1.420.000</td><td>Aprobado</td></tr>',
+        '<tr><td>P-411</td><td>Obra San Isidro</td><td>Placas OSB + tirantes</td><td class="num">$685.000</td><td>Enviado</td></tr>'
+      ],
+      newRow: '<td><strong>P-412</strong></td><td><strong>Obra Nordelta</strong></td><td>30 cemento, 2m³ arena, 12 hierro 8</td><td class="num"><strong>$516.400</strong></td><td><strong>PDF enviado</strong></td>'
+    },
+    clinica: {
+      title: 'Ejemplo real: turno por WhatsApp agendado y con recordatorio automático',
+      sender: 'WhatsApp · Paciente / Cliente',
+      msg: 'Hola! Quería sacar turno para vacuna séxtuple de Rocco esta semana por la tarde, si puede ser jueves después de las 16 hs.<span class="wa-time">10:14 ✓✓</span>',
+      reply: '<strong>Respuesta automática:</strong> ¡Listo! Agendamos a Rocco el jueves 16:30 hs (Dra. Paz). Te mandamos un recordatorio automático 24 hs antes.',
+      sheetTitle: 'Tu agenda de turnos y recordatorios',
+      pill: 'Turno agendado + recordatorio',
+      head: '<tr><th>Día / Hora</th><th>Paciente</th><th>Motivo</th><th>Recordatorio</th><th>Estado</th></tr>',
+      rows: [
+        '<tr><td>Jue 15:30</td><td>Luna (M. López)</td><td>Control post-op</td><td>Enviado WA</td><td>Confirmado</td></tr>',
+        '<tr><td>Jue 16:00</td><td>Toby (C. Ruiz)</td><td>Consulta clínica</td><td>Enviado WA</td><td>Confirmado</td></tr>'
+      ],
+      newRow: '<td><strong>Jue 16:30</strong></td><td><strong>Rocco</strong></td><td>Vacuna séxtuple</td><td><strong>Programado 24h</strong></td><td><strong>Agendado (WA)</strong></td>'
+    }
+  };
+
+  let currentKey = 'distribuidora';
   let added = false;
+
+  const btn = document.getElementById('runDemoBtn');
+  const demoTitle = document.getElementById('demoTitle');
+  const waSender = document.getElementById('waSender');
+  const waMsg = document.getElementById('waMsg');
+  const waReply = document.getElementById('waReply');
+  const sheetTitle = document.getElementById('sheetTitle');
+  const sheetHead = document.getElementById('sheetHead');
+  const sheetBody = document.getElementById('sheetBody');
+  const pillOk = document.getElementById('pillOk');
+
+  function renderCase(key) {
+    currentKey = key;
+    added = false;
+    const c = CASES[key];
+    demoTitle.textContent = c.title;
+    waSender.textContent = c.sender;
+    waMsg.innerHTML = c.msg;
+    waReply.innerHTML = c.reply;
+    waReply.classList.remove('visible');
+    sheetTitle.textContent = c.sheetTitle;
+    pillOk.textContent = c.pill;
+    pillOk.classList.remove('visible');
+    sheetHead.innerHTML = c.head;
+    sheetBody.innerHTML = c.rows.join('');
+    btn.textContent = 'Probar automatización ▶';
+    btn.disabled = false;
+  }
+
+  document.querySelectorAll('.demo-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      renderCase(tab.dataset.case);
+    });
+  });
 
   btn.addEventListener('click', () => {
     if (added) {
-      const row = document.getElementById('demoRow');
-      if (row) row.remove();
-      reply.classList.remove('visible');
-      pill.classList.remove('visible');
-      btn.textContent = 'Probar con un pedido real ▶';
-      added = false;
+      renderCase(currentKey);
       return;
     }
     btn.textContent = 'Procesando...';
     btn.disabled = true;
     setTimeout(() => {
       const tr = document.createElement('tr');
-      tr.id = 'demoRow';
       tr.className = 'new-row';
-      tr.innerHTML = '<td><strong>#1048</strong></td><td><strong>Cliente Mayorista</strong></td><td>4 det. 5L, 2 pap. x24, 3 guantes M</td><td class="num"><strong>$118.600</strong></td><td><strong>Nuevo (WA)</strong></td>';
-      tbody.appendChild(tr);
-      reply.classList.add('visible');
-      pill.classList.add('visible');
+      tr.innerHTML = CASES[currentKey].newRow;
+      sheetBody.appendChild(tr);
+      waReply.classList.add('visible');
+      pillOk.classList.add('visible');
       btn.textContent = 'Reiniciar demo ↺';
       btn.disabled = false;
       added = true;
-    }, 450);
+    }, 400);
+  });
+
+  renderCase('distribuidora');
+
+  // Contact form handler -> Apps Script contact_form (emails contacto@santiagodelafuente.com.ar)
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwkwTiF5ZCo5Lt7scEjKz2FcvJMEQrE753l5AlOFxdMfgSFKubb9KnnSB1ugYRvU7M/exec';
+  const form = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const formStatus = document.getElementById('formStatus');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Enviando...';
+    formStatus.textContent = '';
+    formStatus.className = 'form-status';
+
+    const payload = {
+      action: 'contact_form',
+      website: form.website.value,
+      name: form.name.value.trim(),
+      contact: form.contact.value.trim(),
+      message: form.message.value.trim()
+    };
+
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data && data.ok) {
+        formStatus.textContent = '¡Recibido! Te respondo hoy mismo.';
+        formStatus.className = 'form-status ok';
+        form.reset();
+      } else {
+        throw new Error((data && data.error) || 'error');
+      }
+    } catch (err) {
+      formStatus.textContent = 'No se pudo enviar ahora. Escribime directo por WhatsApp al 11 5419-5912.';
+      formStatus.className = 'form-status err';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Enviar consulta';
+    }
   });
 </script>
+
+<!-- Cloudflare Web Analytics -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2cfa26d26a92442682bb25c7768ebd99"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
